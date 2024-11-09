@@ -14,7 +14,7 @@ Nato morate dodati svojo lokalno podatkovno bazo. Aplikacija je narejena tako, d
 
 ## Struktura projekta
 
-Projekt ima tri glavne poddirektorije:
+Projekt ima štiri glavne poddirektorije:
 
 * ### database
 Tukaj je definirana konekcija s podatkovno bazo in njena uporaba.
@@ -25,6 +25,9 @@ Tukaj so definirane implementacije oz. metode, ki se izvajajo ob klicanju endpoi
 * ### Routes
 Tukaj so definirani sami endpointi.
 
+* ### Models
+Tukaj so definirani MongoDB modeli s pomočjo knjižnice mongoose.
+
 Vse skupaj je povezano v datoteki **app.js**, kjer je strežnik tudi skonfiguriran tako, da CORS pusti konekcije iz localhost domene.
 
 ## Dokumentacija posameznih delov projekta
@@ -33,7 +36,25 @@ Namen samega projekta je narediti boljši vmesnik za urnike na FERI-ju. V ta nam
 
 ### Model podatkovne baze
 
-// TODO
+![er](https://github.com/user-attachments/assets/837f4632-50a5-4896-8b2d-2594519ac828)
+
+Najpomembnejša tabela je **schedule**. V tej tabeli so shranjeni vsi podatki o posamezni postavki na urniku, ki se potem prikažejo v naši aplikaciji. Seveda pa si ne želimo naenkrat prikazati vseh podatkov za vse programe in letnike, ampak samo tistega, ki si ga uporabnik želi. V ta namen imamo tabeli **program**, ki shranjuje vse programe na FERI-ju in configuration, ki shranjuje vse povezave programov in letnikov, npr. za program Računalništvo in informacijske tehnologije (UNI) so v tej tabeli trije vnosi - za vsak letnik ena. Tabela configuration je nato povezana s tabelo schedule, kar pomeni, da lahko uporabniku v enem trenutku vrnemo le podatke o urniku ene izmed teh konfiguracij. Prav tako ima tabela schedule polje week, tako da lahko za potrebe tedenskega pregleda vrnemo podatke le za en teden.
+
+Prav tako imamo tabelo **user**, kjer so definirani uporabniki naše aplikacije. Ti uporabniki imajo shranjeno tudi svojo konfiguracijo, kar pomeni, da ko je uporabnik enkrat prijavljen, lahko pridobi le podatke za svojo konfiguracijo, npr. RIT MAG 1. letnik.
+
+### Avtentikacija uporabnikov
+
+Avtentikacija uporabnikov poteka s pomočjo JWT tokenov. Ko se uporabnik prijavi, se zanj ustvari nov JWT token. Ta token vsebuje podatke o njem, ki nam omogočajo, da lahko ob prijavi takoj vemo, katera je njegova privzeta konfiguracija. Torej, ko se uporabnik prijavi, mu lahko takoj prikažemo njegov urnik.
+
+Imamo 3 endpointe:
+* /users/register - registracija uporabnika v naš sistem. Za kriptiranje gesel uporabljamo knjižnico **bcrypt**.
+* /users/login - prijava uporabnika. Najprej preverimo, če obstaja in če je vnesel pravilno geslo. Če je, mu vrnemo JWT token
+* /users/getLoggedInUser - glede na poslan token pridobimo uporabnika, ter ga vrnemo.
+
+### Pridobivanje podatkov s pomočjo "srapinga"
+
+V datoteki **/implementations/scraper.js** je vsa logika, uporabljena v namen pridobivanja podatkov. 
+// TODO opiši izvajanje
 
 ### CRON
 
@@ -45,10 +66,8 @@ Ker je sam proces pridobivanja podatkov precej dolgotrajen, ne bi bilo smiselno,
   console.log('Schedule updated.')
 });`
 
-### Pridobivanje podatkov s pomočjo "srapinga"
-
-V datoteki **/implementations/scraper.js** je vsa logika, uporabljena v namen pridobivanja podatkov. 
-// TODO opiši izvajanje
-
 ### Serviranje podatkov končnim uporabnikom
+
+
+
 
