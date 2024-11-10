@@ -48,16 +48,16 @@ Prav tako vključuje funkcionalnosti za registracijo in prijavo uporabnika ter p
   Obrazec za urejanje uporabniških nastavitev, kjer lahko uporabniki posodobijo svojo konfiguracijo, npr. spremenijo program ali letnik.  
   Seznam predavanj in računalniških vaj za vsak predmet, uporabniku omogoča filtriranje svojih skupin.
 
-- **Urnik**
+- **Urnik**  
   Tedenski pregled urnika, prilagojen uporabnikovi konfiguraciji (tip programa in letnik).  
   Uporabniki lahko filtrirajo predavanja in računalniške vaje, da si prilagodijo prikaz urnika glede na svoje potrebe.
 
-- **Koledar**
+- **Koledar**  
   Uporabniku omogoča izbiro datuma ter dodajanje lastnih opomb in opravil, kar omogoča enostavno sledenje pomembnim dogodkom in nalogam.
 
-- **Integracija z API-jem**
-  Za pridobivanje podatkov iz baze in izvajanje operacij na strani uporabnika (prijava, pridobivanje urnika, itd.) bo frontend potreboval ustrezne klice 
-  API-ja:  
+- **Integracija z API-jem**  
+  Za pridobivanje podatkov iz baze in izvajanje operacij na strani uporabnika (prijava, pridobivanje urnika, itd.) uporabimo ustrezne klice 
+  API-ja.  
   ```GET /users/getLoggedInUser``` – za pridobivanje podatkov o uporabniku.  
   ```GET /schedule/getPrograms``` – za pridobivanje urnika za izbran program in letnik.  
   ```POST /users/login``` in ```POST /users/register``` - za avtentikacijo uporabnika.
