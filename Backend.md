@@ -105,7 +105,69 @@ Imamo 4 endpointe:
 
 ### Serviranje podatkov končnim uporabnikom
 
-Za namen serviranja podatkov imamo 3 endpointe:
-* /schedule/getPrograms - pridobimo vse programe in njihove pripadajoče letnike.
+Za namen serviranja podatkov imamo 3 endpointe
+
+#### GET /schedule/getPrograms
+
+Vrne vse programe in njihove pripadajoče letnike.
+
+Response:
+```json
+[
+    {
+        "id": "672f9cecd2755aeff565cf6f",
+        "name": "ELEKTROTEHNIKA (BV10)",
+        "gradeItems": [
+            {
+                "grade": 1,
+                "gradeId": "672f9cecd2755aeff565cf72",
+                "groups": [
+                    "E 1 VS SV 1. sk.",
+                    "E 1 VS SV 2. sk",
+                    "E 1 VS LV 3. sk.",
+                    "E 1 VS LV 4. sk.",
+                    "E 1 VS LV 5. sk.",
+                ],
+                "subjects": [
+                    "MATERIALI IN TEHNOLOGIJE",
+                    "MATEMATIKA I",
+                    "OSNOVE ELEKTROTEHNIKE I",
+                    "MERITVE",
+                    "FIZIKA I"
+                ]
+            }
+        ]
+    }
+]
+```
+
+<br>
+
+#### GET /schedule/getFull/:grade/:week
+
+Vrne tedenski urnik za izbran razred brez potrebe po tem, da smo prijavljeni.
+
+```json
+[
+    {
+        "_id": "672f9cf1d2755aeff565cf80",
+        "gradeId": "672f9cecd2755aeff565cf72",
+        "professor": "JAKOB VIZJAK",
+        "classroom": "A-301",
+        "type": "SV",
+        "groups": [
+            "E 1 VS"
+        ],
+        "subject": "MATERIALI IN TEHNOLOGIJE",
+        "day": 1,
+        "hourFrom": "18:00",
+        "hourTo": "20:00",
+        "week": 1,
+        "createdAt": "2024-11-09T17:35:02.160Z",
+        "updatedAt": "2024-11-09T17:35:02.160Z"
+    }
+]
+```
+
+
 * /schedule/getFullForUser/:week - pridobimo tedenski urnik za uporabnika. Če uporabnik pošlje veljaven JWT token, se mu vrne urnik za izbran teden za njegov razred, sicer napaka.
-* /schedule/:grade/:week - pridobimo tedenski urnik za izbran razred brez potrebe po tem, da smo prijavljeni.
