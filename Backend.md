@@ -91,23 +91,112 @@ Ker je sam proces pridobivanja podatkov precej dolgotrajen, ne bi bilo smiselno,
 
 <br>
 
-### Avtentikacija uporabnikov
+# API
+
+## Avtentikacija uporabnikov
 
 Avtentikacija uporabnikov poteka s pomočjo JWT tokenov. Ko se uporabnik prijavi, se zanj ustvari nov JWT token. Ta token vsebuje podatke o njem, ki nam omogočajo, da lahko ob prijavi takoj vemo, katera je njegova privzeta konfiguracija. Torej, ko se uporabnik prijavi, mu lahko takoj prikažemo njegov urnik.
 
-Imamo 4 endpointe:
-* POST /users/register - registracija uporabnika v naš sistem. Za kriptiranje gesel uporabljamo knjižnico **bcrypt**.
-* POST /users/login - prijava uporabnika. Najprej preverimo, če obstaja in če je vnesel pravilno geslo. Če je, mu vrnemo JWT token
-* GET /users/getLoggedInUser - glede na poslan token pridobimo uporabnika, ter ga vrnemo.
-* POST /users/updateUserGrade - ko prijavljen uporabnik izbere svoj razred se ta shrani v bazo.
+Imamo 4 endpointe
+
+### POST /users/register 
+
+Registracija uporabnika v naš sistem. Za kriptiranje gesel uporabljamo knjižnico **bcrypt**.
+
+Request
+```json
+{
+    "username": "testuser",
+    "email": "test@test.com",
+    "password": "test2024!"
+}
+````
+
+Response
+
+- Success: 201 status code
 
 <br>
 
-### Serviranje podatkov končnim uporabnikom
+### POST /users/login
+
+Prijava uporabnika. Najprej preverimo, če obstaja in če je vnesel pravilno geslo. Če je, mu vrnemo JWT token.
+
+Request
+```json
+{
+    "username": "testuser",
+    "password": "test2024!"
+}
+```
+
+Response
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzMyMjc4Y2VjYjJlMTU0ZWFjNzI4NDgiLCJ1c2VybmFtZSI6InRlc3R1c2VyMiIsImlhdCI6MTczMTM0MDIzOH0.5y1CvcapZQZRupG_5lA37e1dxjBhu2r4_fHD1qIS9XI"
+}
+```
+
+<br>
+
+### GET /users/getLoggedInUser
+
+Glede na poslan token pridobimo uporabnika, ter ga vrnemo.
+
+Request
+
+HTTP Header:
+```
+Authorization          eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzMyMjc4Y2VjYjJlMTU0ZWFjNzI4NDgiLCJ1c2VybmFtZSI6InRlc3R1c2VyMiIsImlhdCI6MTczMTM0MDIzOH0.5y1CvcapZQZRupG_5lA37e1dxjBhu2r4_fHD1qIS9XI
+```
+
+Response
+
+```json
+{
+  "id": "6732278cecb2e154eac72848",
+  "username": "testuser"
+}
+```
+
+<br>
+
+### POST /users/updateUserGrade
+
+Ko prijavljen uporabnik izbere svoj razred se ta shrani v bazo.
+
+Request
+
+HTTP Header:
+```
+Authorization          eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzMyMjc4Y2VjYjJlMTU0ZWFjNzI4NDgiLCJ1c2VybmFtZSI6InRlc3R1c2VyMiIsImlhdCI6MTczMTM0MDIzOH0.5y1CvcapZQZRupG_5lA37e1dxjBhu2r4_fHD1qIS9XI
+```
+
+```json
+{
+  "grade": "672f9cecd2755aeff565cf72"
+}
+```
+
+Če je request prazen se zgolj vrne uporabnikova trenutna konfiguracija.
+
+Response
+
+```json
+{
+  "id": "6732278cecb2e154eac72848",
+  "username": "testuser2",
+  "grade": "673228a9ecb2e154eac7284d"
+}
+```
+
+<br>
+
+## Serviranje podatkov končnim uporabnikom
 
 Za namen serviranja podatkov imamo 3 endpointe
 
-#### GET /schedule/getPrograms
+### GET /schedule/getPrograms
 
 Vrne vse programe in njihove pripadajoče letnike.
 
@@ -143,7 +232,13 @@ Response:
 
 <br>
 
-#### GET /schedule/getFull/:grade/:week
+### /schedule/getFullForUser/:week
+
+Pridobimo tedenski urnik za uporabnika. Če uporabnik pošlje veljaven JWT token, se mu vrne urnik za izbran teden za njegov razred, sicer napaka.
+
+<br>
+
+### GET /schedule/getFull/:grade/:week
 
 Vrne tedenski urnik za izbran razred brez potrebe po tem, da smo prijavljeni.
 
@@ -168,6 +263,3 @@ Vrne tedenski urnik za izbran razred brez potrebe po tem, da smo prijavljeni.
     }
 ]
 ```
-
-
-* /schedule/getFullForUser/:week - pridobimo tedenski urnik za uporabnika. Če uporabnik pošlje veljaven JWT token, se mu vrne urnik za izbran teden za njegov razred, sicer napaka.
